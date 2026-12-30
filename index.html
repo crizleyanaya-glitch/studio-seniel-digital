@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <meta name="referrer" content="origin">
+
+<!-- Configuração da aplicação Android -->
+<link rel="manifest" href="/studio-seniel-digital/manifest.json">
+
+<meta name="theme-color" content="#d9a928">
+
+<link rel="apple-touch-icon"
+      href="/studio-seniel-digital/icons/icon-192.png">
+
+
   <meta name="description" content="Studio Seniel Digital — fotografia, vídeo, eventos e formação. Eternizamos as suas memórias.">
   <title>Studio Seniel Digital | Eternizamos as Suas Memórias</title>
   <style>
@@ -140,7 +150,7 @@
 
 <section class="section" id="videos">
   <div class="container">
-    <div class="section-head"><div><div class="kicker">Audiovisual</div><h2>Momentos em movimento.</h2><p>Os três vídeos mais recentes do canal Seniel Digital.</p></div></div>
+    <div class="section-head"><div><div class="kicker">Audiovisual</div><h2>Momentos em movimento.</h2><p>Os três vídeos mais recentes do canal CNEO Digital.</p></div></div>
     <div class="video-grid" id="videoGrid"><p id="youtubeStatus" style="color:var(--muted);grid-column:1/-1">A carregar os vídeos mais recentes do YouTube…</p></div>
   </div>
 </section>
@@ -1199,5 +1209,34 @@ loadLatestYouTubeVideos();
 
 
 </script>
+
+
+
+
+
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(
+      '/studio-seniel-digital/sw.js',
+      { scope: '/studio-seniel-digital/' }
+    )
+    .then(() => {
+      console.log('Studio Seniel Digital: aplicação preparada!');
+    })
+    .catch(error => {
+      console.error('Erro ao registar a aplicação:', error);
+    });
+  });
+}
+</script>
+
+
+
+
+
+
 </body>
 </html>
